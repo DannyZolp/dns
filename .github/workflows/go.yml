@@ -28,6 +28,9 @@ jobs:
       name: "production"
       url: "dannyzolp.com"
     steps:
+      - run: sudo apt install wireguard
+      - run: echo "${{ secrets.WIREGUARD_CONFIG }}" | base64 -d | sudo tee /etc/wireguard/wg0.conf
+      - run: sudo wg-quick up wg0
       - name: Run update script on host
         uses: appleboy/ssh-action@v1
         with:
